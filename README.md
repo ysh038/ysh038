@@ -22,11 +22,9 @@
 - [SSH-Desk](https://github.com/ysh038/SSH-Desk): 폐쇄망 리눅스 서버에 SSH로 접속해 쓰는 TUI 데스크톱 환경
 - [Tessync](https://github.com/ysh038/Tessync): 아이폰 화면을 테슬라 내장 브라우저에 미러링하는 iOS 앱
 
-## Work · AiNEWT (2024.05 ~)
+## Work 
 
-사내 프로젝트이므로 코드는 공개하지 않습니다.
-
-- 직업훈련 모니터링 대시보드
-- 사내 프론트엔드 프로젝트 템플릿
-- API 문서 포털
+- 산업인력공단 직업훈련 부정탐지 플랫폼
+- 그룹사 AX 프로젝트
 - 회사 홈페이지 리뉴얼
+- etc
