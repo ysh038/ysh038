@@ -1,8 +1,11 @@
 ## Now
 
 <!-- NOW:START -->
+- [**greenhouse**](https://github.com/ysh038/greenhouse): 에이전트가 작성하는 코드를 린트 규칙과 API 설계로 통제하는 React 프레임워크 · <sub>11월 25일</sub>
+- [**ko-polish**](https://github.com/ysh038/ko-polish): 한국어 글의 AI 문체를 고치는 Claude 스킬 · <sub>11월 24일</sub>
+- [**SSH-Desk**](https://github.com/ysh038/SSH-Desk): 폐쇄망 리눅스 서버에 SSH로 접속해 쓰는 TUI 데스크톱 환경 · <sub>11월 19일</sub> · 🏷 [v1.0.0](https://github.com/ysh038/SSH-Desk/releases/tag/v1.0.0)
 - [**context-translate**](https://github.com/ysh038/context-translate): 웹페이지 단어에 마우스를 올리거나 드래그하면 Claude(claude -p)로 문맥에 맞게 번역해 주는 Chrome 확장 (macOS) · <sub>11월 12일</sub>
-- [**lunch-menu-bot**](https://github.com/ysh038/lunch-menu-bot): 식권 식당(하늘한정식뷔페·명인푸드한식뷔페) 네이버 플레이스 소식에서 오늘 메뉴를 가져와 Slack #점심메뉴에 올리는 봇 · <sub>11월 4일</sub>
+- [**Tessync**](https://github.com/ysh038/Tessync): 아이폰 화면을 테슬라 내장 브라우저에 미러링하는 iOS 앱 · <sub>11월 4일</sub>
 <!-- NOW:END -->
 
 ## How I work
