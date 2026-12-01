@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['README.md', '.github/**']
+    paths: ['README.md', 'build.py', '.github/**']
 
 permissions:
   contents: write
@@ -22,10 +22,16 @@ jobs:
       - run: node .github/scripts/update-now.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: node .github/scripts/update-stats.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Now 섹션이나 통계가 바뀌면 바탕화면 그림도 다시 만든다.
+      - run: python3 build.py
       - name: Commit if changed
         run: |
-          git diff --quiet && exit 0
+          git add -A
+          git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "chore: update now section"
+          git commit -m "chore: update now section"
           git push
