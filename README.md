@@ -7,7 +7,7 @@
 <!-- NOW:START -->
 [SSH-Desk](https://github.com/ysh038/SSH-Desk) <sub>11월 27일 · [v1.0.0](https://github.com/ysh038/SSH-Desk/releases/tag/v1.0.0)</sub>
 
-[greenhouse](https://github.com/ysh038/greenhouse) <sub>11월 25일</sub>
+[agent-greenhouse](https://github.com/ysh038/greenhouse) <sub>11월 25일</sub>
 
 [ko-polish](https://github.com/ysh038/ko-polish) <sub>11월 24일</sub>
 

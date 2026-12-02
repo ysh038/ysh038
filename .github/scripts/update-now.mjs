@@ -8,6 +8,8 @@ const README = process.env.README_PATH ?? 'README.md';
 const MAX = 5;
 const WINDOW_DAYS = 30;
 const EXCLUDE = new Set([USER]);
+// 저장소 이름과 다르게 표시할 이름. 링크는 저장소 주소 그대로다.
+const DISPLAY_NAME = { greenhouse: 'agent-greenhouse' };
 
 const headers = {
   Accept: 'application/vnd.github+json',
@@ -40,7 +42,7 @@ const lines = await Promise.all(
     if (rel && Date.now() - Date.parse(rel.published_at) < WINDOW_DAYS * DAY) {
       meta += ` · [${rel.tag_name}](${rel.html_url})`;
     }
-    return `[${r.name}](${r.html_url}) <sub>${meta}</sub>`;
+    return `[${DISPLAY_NAME[r.name] ?? r.name}](${r.html_url}) <sub>${meta}</sub>`;
   }),
 );
 
