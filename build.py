@@ -420,16 +420,20 @@ def pct(w):
     return f"{math.ceil(w / W * 1e8) / 1e6:.6f}"
 
 
-def markup(state, rows, asset_prefix, link=lambda href: href):
+def markup(state, rows, asset_prefix, link=lambda href: href, bare=False):
     """조각 사이에 공백이 없는 HTML 한 줄.
 
     폭을 백분율로 주고 height를 생략해서 좁은 화면에서 모든 조각이 같은 비율로 줄어든다.
     조각을 <kbd> 안에 넣는 이유: GitHub가 <kbd>에 줄 높이 10px를 주기 때문이다. 일반 블록에서는
     글줄 높이 24px 때문에 줄어든 화면에서 줄 사이에 틈이 생긴다. 화면 테두리도 <kbd>가 그려 준다.
+    bare=True이면 <kbd> 블록만 돌려준다 (바깥쪽 <div>를 생략한다).
     """
     lines = ["".join(f'<a href="{E(link(href))}"><img src="{asset_prefix}/{state}/{name}" width="{pct(w)}%" align="top" alt="{E(alt)}"></a>'
                      for name, w, href, alt in row) for row in rows]
-    return f'<div align="center" id="os"><kbd>{"<br>".join(lines)}</kbd></div>'
+    inner = f'<kbd>{"<br>".join(lines)}</kbd>'
+    if bare:
+        return inner
+    return f'<div align="center" id="os">{inner}</div>'
 
 
 PREVIEW_CSS = """
@@ -457,34 +461,66 @@ def main():
     for k, heading, _ in APPS:
         assert items[k], f'README에 "## {heading}" 섹션의 항목이 없다'
         PAGES[k] = math.ceil(len(items[k]) / MAX_ROWS)
-    states = [state_id(k, n) for k, _, _ in APPS for n in range(1, PAGES[k] + 1)]
-    states += [f"{k}_{i + 1}" for k, _, _ in APPS for i, it in enumerate(items[k]) if has_detail(it)]
-    states += ["about", "desktop"]
+    # 메인 화면: README에 <details name="os"> 아코디언으로 넣을 화면들
+    main_states = [k for k, _, _ in APPS] + ["about"]
+    # 보조 화면: os/*.md로 보낼 화면들 (쪽 나누기, 상세 화면, 빈 바탕화면)
+    sub_states = [state_id(k, n) for k, _, _ in APPS for n in range(2, PAGES[k] + 1)]
+    sub_states += [f"{k}_{i + 1}" for k, _, _ in APPS for i, it in enumerate(items[k]) if has_detail(it)]
+    sub_states.append("desktop")
+    all_states = main_states + sub_states
+
+    # 메인 화면의 URL 집합: 독 아이콘·닫기 버튼 링크를 바꿀 때 쓴다
+    main_pages = {page(s) for s in main_states} | {page("desktop")}
 
     for d in ("assets/os", "os", "preview"):
         shutil.rmtree(ROOT / d, ignore_errors=True)
     (ROOT / "os").mkdir()
     (ROOT / "preview").mkdir()
-    local = {page(s): f"{s}.html" for s in states}
+
+    # SVG 조각 만들기
+    all_rows = {}
     count = 0
-    for state in states:
+    for state in all_states:
         rows = build_state(state, items[app_of(state)])
+        all_rows[state] = rows
         count += sum(len(r) for r in rows)
-        if state == HOME:
-            block = f"<!-- OS:START -->\n{markup(state, rows, 'assets/os')}\n<!-- OS:END -->"
-            if OS_BLOCK.search(md):
-                md = OS_BLOCK.sub(lambda _: block, md)
-            else:  # 첫 실행: 기존 글을 그대로 "Text version" 안에 넣는다
-                md = f"{block}\n\n<details>\n<summary>Text version</summary>\n\n{md.strip()}\n\n</details>\n"
-            readme_path.write_text(md)
-        else:
-            back = f'<sub><a href="{PROFILE}">← {USER}</a></sub>\n'
-            (ROOT / "os" / f"{state}.md").write_text(markup(state, rows, "../assets/os") + "\n\n" + back)
+
+    # README: 메인 화면들을 <details name="os"> 아코디언으로 조립
+    ICONS = {"now": "🖥️", "how": "⚙️", "built": "🏗️", "work": "💼", "about": "ℹ️"}
+    parts = []
+    for state in main_states:
+        rows = all_rows[state]
+        open_attr = " open" if state == HOME else ""
+        icon, title = ICONS[state], TITLES[state]
+        content = markup(state, rows, "assets/os",
+                         link=lambda href, _mp=main_pages: NOOP if href in _mp else href,
+                         bare=True)
+        parts.append(f'<details name="os"{open_attr}>\n<summary>{icon} <b>{title}</b></summary>\n\n{content}\n\n</details>')
+
+    block = "<!-- OS:START -->\n<div align=\"center\" id=\"os\">\n\n" + "\n\n".join(parts) + "\n\n</div>\n<!-- OS:END -->"
+    if OS_BLOCK.search(md):
+        md = OS_BLOCK.sub(lambda _: block, md)
+    else:
+        md = f"{block}\n\n<details>\n<summary>Text version</summary>\n\n{md.strip()}\n\n</details>\n"
+    readme_path.write_text(md)
+
+    # os/*.md: 보조 화면들 (독 아이콘 → 프로필 페이지로 돌아간다)
+    for state in sub_states:
+        rows = all_rows[state]
+        content = markup(state, rows, "../assets/os",
+                         link=lambda href, _mp=main_pages: PROFILE if href in _mp else href)
+        back = f'<sub><a href="{PROFILE}">← {USER}</a></sub>\n'
+        (ROOT / "os" / f"{state}.md").write_text(content + "\n\n" + back)
+
+    # 로컬 미리보기
+    local = {page(s): f"{s}.html" for s in all_states}
+    for state in all_states:
+        rows = all_rows[state]
         body = markup(state, rows, "../assets/os", lambda href: local.get(href, href))
         (ROOT / "preview" / f"{state}.html").write_text(
             f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>미리보기: {state}</title><style>{PREVIEW_CSS}</style></head>'
-            f'<body><p class="note">로컬 미리보기 (GitHub 스타일을 비슷하게 흉내 낸 것). 화면: {state}</p><article class="markdown-body">{body}</article></body></html>\n')
-    print(f"화면 {len(states)}개, 조각 {count}개 ({', '.join(states)})")
+            f'<body><p class="note">로컬 미리보기. 화면: {state}</p><article class="markdown-body">{body}</article></body></html>\n')
+    print(f"화면 {len(all_states)}개, 조각 {count}개 ({', '.join(all_states)})")
 
 
 if __name__ == "__main__":
