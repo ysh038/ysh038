@@ -1,23 +1,22 @@
+요즘은 [하네스](https://github.com/yk-side-project/create-harness)나 [프레임워크](https://github.com/ysh038/greenhouse)로 코딩 에이전트의 개발 환경을 가꾸는 중입니다.
+
+<table><tr><td valign="top" width="26%">
+
 ###### Now
 
 <!-- NOW:START -->
-**[SSH-Desk](https://github.com/ysh038/SSH-Desk)** <sub>11월 27일 · [v1.0.0](https://github.com/ysh038/SSH-Desk/releases/tag/v1.0.0)</sub><br>
-폐쇄망 리눅스 서버에 SSH로 접속해 쓰는 TUI 데스크톱 환경
+[SSH-Desk](https://github.com/ysh038/SSH-Desk) <sub>11월 27일 · [v1.0.0](https://github.com/ysh038/SSH-Desk/releases/tag/v1.0.0)</sub>
 
-**[greenhouse](https://github.com/ysh038/greenhouse)** <sub>11월 25일</sub><br>
-에이전트가 작성하는 코드를 린트 규칙과 API 설계로 통제하는 React 프레임워크
+[greenhouse](https://github.com/ysh038/greenhouse) <sub>11월 25일</sub>
 
-**[ko-polish](https://github.com/ysh038/ko-polish)** <sub>11월 24일</sub><br>
-한국어 글의 AI 문체를 고치는 Claude 스킬
+[ko-polish](https://github.com/ysh038/ko-polish) <sub>11월 24일</sub>
 
-**[context-translate](https://github.com/ysh038/context-translate)** <sub>11월 12일</sub><br>
-웹페이지 단어에 마우스를 올리거나 드래그하면 Claude(claude -p)로 문맥에 맞게 번역해 주는 Chrome 확장 (macOS)
+[context-translate](https://github.com/ysh038/context-translate) <sub>11월 12일</sub>
 
-**[Tessync](https://github.com/ysh038/Tessync)** <sub>11월 4일</sub><br>
-아이폰 화면을 테슬라 내장 브라우저에 미러링하는 iOS 앱
+[Tessync](https://github.com/ysh038/Tessync) <sub>11월 4일</sub>
 <!-- NOW:END -->
 
-<br>
+</td><td valign="top" width="37%">
 
 ###### How I work
 
@@ -27,12 +26,12 @@
 **[create-harness](https://github.com/yk-side-project/create-harness)**<br>
 기존 프로젝트에 코딩 에이전트용 규칙, 검증 게이트, 워크플로우를 한 번에 설치하는 CLI
 
-**[ko-polish](https://github.com/ysh038/ko-polish)**<br>
-한국어 글의 AI 문체를 고치는 Claude 스킬
-
-<br>
+</td><td valign="top" width="37%">
 
 ###### Built
+
+**[ko-polish](https://github.com/ysh038/ko-polish)** <sub>Claude skill</sub><br>
+한국어 글의 AI 문체를 고치는 Claude 스킬
 
 **[context-translate](https://github.com/ysh038/context-translate)** <sub>Chrome extension</sub><br>
 Claude Code로 단어를 문맥에 맞게 번역하는 Chrome 확장 프로그램
@@ -49,7 +48,7 @@ Claude Code로 단어를 문맥에 맞게 번역하는 Chrome 확장 프로그�
 **[Tessync](https://github.com/ysh038/Tessync)** <sub>iOS</sub><br>
 아이폰 화면을 테슬라 내장 브라우저에 미러링하는 iOS 앱
 
-<br>
+</td></tr></table>
 
 ###### Work
 

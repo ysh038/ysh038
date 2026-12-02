@@ -40,7 +40,7 @@ const lines = await Promise.all(
     if (rel && Date.now() - Date.parse(rel.published_at) < WINDOW_DAYS * DAY) {
       meta += ` · [${rel.tag_name}](${rel.html_url})`;
     }
-    return `**[${r.name}](${r.html_url})** <sub>${meta}</sub><br>\n${r.description}`;
+    return `[${r.name}](${r.html_url}) <sub>${meta}</sub>`;
   }),
 );
 
