@@ -35,16 +35,16 @@ const repos = (await gh(`/users/${USER}/repos?type=owner&sort=pushed&per_page=50
 
 const lines = await Promise.all(
   repos.map(async (r) => {
-    let line = `- [**${r.name}**](${r.html_url}): ${r.description} · <sub>${fmt(r.pushed_at)}</sub>`;
+    let meta = fmt(r.pushed_at);
     const rel = await gh(`/repos/${USER}/${r.name}/releases/latest`, { allow404: true });
     if (rel && Date.now() - Date.parse(rel.published_at) < WINDOW_DAYS * DAY) {
-      line += ` · 🏷 [${rel.tag_name}](${rel.html_url})`;
+      meta += ` · [${rel.tag_name}](${rel.html_url})`;
     }
-    return line;
+    return `**[${r.name}](${r.html_url})** <sub>${meta}</sub><br>\n${r.description}`;
   }),
 );
 
-const body = lines.length ? lines.join('\n') : '- 최근 30일 동안 공개 저장소 활동이 없습니다.';
+const body = lines.length ? lines.join('\n\n') : '최근 30일 동안 공개 저장소 활동이 없습니다.';
 const md = await readFile(README, 'utf8');
 const next = md.replace(
   /<!-- NOW:START -->[\s\S]*?<!-- NOW:END -->/,

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['README.md', 'build.py', '.github/**']
+    paths: ['README.md', '.github/**']
 
 permissions:
   contents: write
@@ -22,11 +22,6 @@ jobs:
       - run: node .github/scripts/update-now.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - run: node .github/scripts/update-stats.mjs
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      # Now 섹션이나 통계가 바뀌면 바탕화면 그림도 다시 만든다.
-      - run: python3 build.py
       - name: Commit if changed
         run: |
           git add -A
