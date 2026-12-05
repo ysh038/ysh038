@@ -12,8 +12,6 @@
 [ko-polish](https://github.com/ysh038/ko-polish) <sub>11월 24일</sub>
 
 [context-translate](https://github.com/ysh038/context-translate) <sub>11월 12일</sub>
-
-[Tessync](https://github.com/ysh038/Tessync) <sub>11월 4일</sub>
 <!-- NOW:END -->
 
 </td><td valign="top" width="37%">
