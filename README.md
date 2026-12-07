@@ -2,7 +2,7 @@
 
 <table><tr><td valign="top" width="26%">
 
-###### Now
+###### Recent
 
 <!-- NOW:START -->
 [context-translate](https://github.com/ysh038/context-translate) <sub>12월 7일</sub>
