@@ -74,8 +74,10 @@ GUI OS처럼 사용할 수 있는 TUI 데스크톱 환경
 - 기존 FE에서 사용하던 Architecture를 템플릿화, 현대의 Agentic한 개발 환경에 맞는 MR 작성 절차까지 포함
 - 사내 모든 프로젝트(FE)에서 사용 중
 
-<table>
-<tr><td>Career</td><td><b>Xperix</b> <sub>2026. 07 ~</sub> · <b>AiNEWT</b> <sub>2024. 05 ~ 2026. 07, Xperix에 합병</sub></td></tr>
-<tr><td>Education</td><td><b>명지대학교</b> <sub>2017. 03 ~ 2024. 02</sub></td></tr>
-<tr><td>Certifications</td><td>정보처리기사 · 리눅스마스터 2급 · TOEIC Speaking IH</td></tr>
-</table>
+<br>
+
+## Background
+
+Career: Xperix <sub>2026. 07 ~</sub> · AiNEWT <sub>2024. 05 ~ 2026. 07, Xperix에 합병</sub><br>
+Education: 명지대학교 <sub>2017. 03 ~ 2024. 02</sub><br>
+Certifications: 정보처리기사 · 리눅스마스터 2급 · TOEIC Speaking IH
