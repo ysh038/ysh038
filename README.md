@@ -1,4 +1,4 @@
-요즘은 [하네스](https://github.com/yk-side-project/create-harness)나 [프레임워크](https://github.com/ysh038/greenhouse)로 코딩 에이전트의 개발 환경을 가꾸는 중입니다.
+[하네스](https://github.com/yk-side-project/create-harness)나 [프레임워크](https://github.com/ysh038/greenhouse)로 코딩 에이전트의 개발 환경을 가꾸는 중입니다.
 
 <table><tr><td valign="top" width="26%">
 
