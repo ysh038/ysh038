@@ -78,6 +78,15 @@ GUI OS처럼 사용할 수 있는 TUI 데스크톱 환경
 
 ## Background
 
-Career: Xperix <sub>2026. 07 ~</sub> · AiNEWT <sub>2024. 05 ~ 2026. 07, Xperix에 합병</sub><br>
-Education: 명지대학교 <sub>2017. 03 ~ 2024. 02</sub><br>
-Certifications: 정보처리기사 · 리눅스마스터 2급 · TOEIC Speaking IH
+###### Career
+
+Xperix · 2026. 07 ~<br>
+AiNEWT · 2024. 05 ~ 2026. 07 (Xperix에 합병)
+
+###### Education
+
+명지대학교 · 2017. 03 ~ 2024. 02
+
+###### Certifications
+
+정보처리기사 · 리눅스마스터 2급 · TOEIC Speaking IH
