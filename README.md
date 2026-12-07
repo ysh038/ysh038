@@ -5,13 +5,13 @@
 ###### Now
 
 <!-- NOW:START -->
-[SSH-Desk](https://github.com/ysh038/SSH-Desk) <sub>12월 3일 · [v1.0.0](https://github.com/ysh038/SSH-Desk/releases/tag/v1.0.0)</sub>
+[context-translate](https://github.com/ysh038/context-translate) <sub>12월 7일</sub>
+
+[SSH-Desk](https://github.com/ysh038/SSH-Desk) <sub>12월 3일</sub>
 
 [agent-greenhouse](https://github.com/ysh038/greenhouse) <sub>11월 25일</sub>
 
 [ko-polish](https://github.com/ysh038/ko-polish) <sub>11월 24일</sub>
-
-[context-translate](https://github.com/ysh038/context-translate) <sub>11월 12일</sub>
 <!-- NOW:END -->
 
 </td><td valign="top" width="37%">
